@@ -1,0 +1,1538 @@
+/* =========================================
+   DREAMHOME - REAL ESTATE WEBSITE
+   HTML5 + CSS3
+   ========================================= */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL STYLES AND CSS VARIABLES
+   ========================================= */
+
+:root {
+    --primary: #172e40;
+    --primary-light: #25465c;
+    --gold: #c5a46d;
+    --gold-light: #e4d1aa;
+
+    --white: #ffffff;
+    --background: #f7f8fa;
+    --light-gray: #eef1f4;
+    --border: #e3e7eb;
+
+    --text-dark: #243240;
+    --text-gray: #75818c;
+
+    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+
+    --shadow: 0 12px 35px rgba(23, 46, 64, 0.09);
+    --shadow-hover: 0 18px 40px rgba(23, 46, 64, 0.15);
+
+    --radius: 14px;
+    --transition: all 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 9999;
+    background: var(--gold);
+    color: var(--primary);
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 15px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+   ========================================= */
+
+.site-header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.045);
+}
+
+.nav-container {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 29px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.main-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.main-nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: var(--transition);
+    position: relative;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.main-nav a:hover {
+    color: var(--gold);
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.nav-button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.nav-button:hover {
+    background: var(--gold);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+
+.hero-section {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--primary);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 35, 50, 0.92) 0%,
+            rgba(15, 35, 50, 0.72) 48%,
+            rgba(15, 35, 50, 0.20) 100%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+    padding-top: 95px;
+    padding-bottom: 110px;
+    animation: fadeUp 0.9s ease both;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--gold-light);
+    border: 1px solid rgba(228, 209, 170, 0.6);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.16;
+    max-width: 720px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--gold);
+}
+
+.hero-content > p {
+    max-width: 540px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 43px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 27px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--primary);
+    border-color: var(--gold);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(197, 164, 109, 0.25);
+}
+
+.btn-outline {
+    border-color: rgba(255, 255, 255, 0.7);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.hero-trust {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 3px solid var(--gold);
+    padding-left: 17px;
+}
+
+.hero-trust strong {
+    font-family: var(--font-heading);
+    color: var(--gold-light);
+    font-size: 25px;
+}
+
+.hero-trust span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+/* Hero animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   4. PROPERTY SEARCH BAR
+   ========================================= */
+
+.search-section {
+    position: relative;
+    z-index: 5;
+    margin-top: -55px;
+    padding-bottom: 35px;
+}
+
+.property-search {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.9fr 1.2fr auto;
+    align-items: end;
+    gap: 17px;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.search-field input,
+.search-field select,
+.filter-sidebar select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-gray);
+    background: var(--white);
+    outline: none;
+    font-size: 12px;
+}
+
+.search-field input:focus,
+.search-field select:focus,
+.filter-sidebar select:focus {
+    border-color: var(--gold);
+}
+
+.search-button {
+    height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.search-button:hover {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+/* =========================================
+   5. SECTION HEADINGS
+   ========================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-heading h2,
+.contact-info h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(29px, 3vw, 43px);
+    line-height: 1.25;
+    color: var(--primary);
+    margin-bottom: 13px;
+}
+
+.section-heading h2 span,
+.contact-info h2 span {
+    color: var(--gold);
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.centered {
+    text-align: center;
+    display: block;
+}
+
+.centered > p {
+    max-width: 590px;
+    margin: 0 auto;
+}
+
+.text-link {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.text-link:hover {
+    color: var(--gold);
+}
+
+/* =========================================
+   6. PROPERTY LISTING AND FILTERS
+   ========================================= */
+
+.properties-section {
+    background: var(--background);
+}
+
+.properties-layout {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.filter-sidebar {
+    background: var(--white);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+}
+
+.filter-sidebar h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.filter-sidebar fieldset {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 19px;
+}
+
+.filter-sidebar legend {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 13px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+    color: var(--text-gray);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-option input {
+    accent-color: var(--gold);
+    width: 15px;
+    height: 15px;
+}
+
+.filter-sidebar fieldset > label:not(.filter-option) {
+    font-size: 12px;
+    color: var(--text-gray);
+    display: block;
+    margin-bottom: 7px;
+}
+
+.filter-sidebar select {
+    height: 40px;
+}
+
+.reset-button {
+    width: 100%;
+    padding: 11px;
+    color: var(--primary);
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.reset-button:hover {
+    background: var(--gold);
+}
+
+/* Property Cards Grid */
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.property-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.property-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+}
+
+.property-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    background: var(--light-gray);
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.07);
+}
+
+.property-badge,
+.property-type-badge {
+    position: absolute;
+    top: 13px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 3px;
+}
+
+.property-badge {
+    left: 12px;
+    background: var(--gold);
+    color: var(--primary);
+}
+
+.property-type-badge {
+    right: 12px;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.property-info {
+    padding: 19px;
+}
+
+.property-location {
+    display: block;
+    color: var(--text-gray);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.property-info h3 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--primary);
+    margin-bottom: 9px;
+}
+
+.property-price {
+    color: #a37c3d;
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.property-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.property-details span {
+    font-size: 10px;
+    color: var(--text-gray);
+}
+
+.property-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    transition: var(--transition);
+}
+
+.property-link:hover {
+    color: var(--gold);
+}
+
+/* =========================================
+   7. ABOUT / WHY CHOOSE US
+   ========================================= */
+
+.about-section {
+    background: var(--white);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 55px;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 35px 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.benefit-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.benefit-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+    color: var(--gold);
+    background: rgba(197, 164, 109, 0.12);
+}
+
+.benefit-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    font-size: 12px;
+    color: var(--text-gray);
+    line-height: 1.8;
+}
+
+/* =========================================
+   8. STATISTICS
+   ========================================= */
+
+.stats-section {
+    background:
+        linear-gradient(
+            115deg,
+            var(--primary),
+            var(--primary-light)
+        );
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-item strong {
+    font-family: var(--font-heading);
+    font-size: 39px;
+    color: var(--gold-light);
+}
+
+.stat-item span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================
+   9. FEATURED AGENTS
+   ========================================= */
+
+.agents-section {
+    background: var(--background);
+}
+
+.agents-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.agent-card {
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.agent-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.agent-card > img {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    object-position: center 30%;
+    background: var(--light-gray);
+}
+
+.agent-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.agent-info h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.agent-info > span {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.agent-info p {
+    color: var(--text-gray);
+    font-size: 12px;
+    margin: 12px 0 17px;
+}
+
+.agent-info a {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.agent-info a:hover {
+    color: var(--gold);
+}
+
+/* =========================================
+   10. TESTIMONIALS
+   ========================================= */
+
+.testimonials-section {
+    background: var(--white);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+}
+
+.testimonial-card {
+    padding: 31px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.testimonial-card blockquote {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-gray);
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.client-name {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.client-role {
+    color: var(--text-gray);
+    font-size: 11px;
+}
+
+/* =========================================
+   11. CONTACT SECTION
+   ========================================= */
+
+.contact-section {
+    background: var(--background);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.contact-info h2 {
+    max-width: 430px;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.contact-info > p {
+    max-width: 430px;
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 35px;
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    gap: 3px;
+}
+
+.contact-detail strong {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.contact-detail a,
+.contact-detail span {
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+.contact-detail a:hover {
+    color: var(--gold);
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.contact-form h3 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    background: #fafbfc;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--text-dark);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input,
+.form-group select {
+    height: 46px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a5afb8;
+}
+
+.form-submit {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* =========================================
+   12. FOOTER
+   ========================================= */
+
+.site-footer {
+    background: #122838;
+    color: var(--white);
+    padding-top: 75px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-brand p {
+    max-width: 285px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    margin-top: 17px;
+    line-height: 1.9;
+}
+
+.footer-column h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 22px;
+}
+
+.footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-column li,
+.footer-column a {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.68);
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+    padding-left: 4px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--gold);
+    color: var(--primary);
+    border-color: var(--gold);
+}
+
+.social-links svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.social-links a:nth-child(2) svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.social-links a:nth-child(2) .icon-dot {
+    fill: currentColor;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 22px 24px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* =========================================
+   13. TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
+    .property-search {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .search-button {
+        grid-column: span 3;
+    }
+
+    .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .properties-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-layout {
+        gap: 40px;
+    }
+
+    .footer-grid {
+        gap: 25px;
+    }
+}
+
+/* =========================================
+   14. SMALL TABLET AND MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: min(100% - 36px, 600px);
+    }
+
+    .section-padding {
+        padding: 72px 0;
+    }
+
+    /* Header */
+
+    .nav-container {
+        padding-top: 17px;
+        padding-bottom: 17px;
+        min-height: auto;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 23px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .nav-button {
+        padding: 10px 17px;
+        font-size: 11px;
+    }
+
+    /* Hero */
+
+    .hero-section {
+        min-height: 570px;
+    }
+
+    .hero-content {
+        padding-top: 75px;
+        padding-bottom: 90px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(39px, 8vw, 54px);
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    /* Search */
+
+    .property-search {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .search-button {
+        grid-column: span 2;
+    }
+
+    /* Section headings */
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 33px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    /* Properties */
+
+    .properties-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sidebar {
+        padding: 20px;
+    }
+
+    .filter-sidebar form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .filter-sidebar fieldset {
+        margin-bottom: 4px;
+    }
+
+    .reset-button {
+        align-self: start;
+    }
+
+    /* Benefits and agents */
+
+    .agents-grid,
+    .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .agent-card:last-child,
+    .testimonial-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .agent-card:last-child {
+        width: calc(50% - 13px);
+        justify-self: center;
+    }
+
+    /* Statistics */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 35px;
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat-item strong {
+        font-size: 33px;
+    }
+
+    /* Contact */
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-info h2 {
+        font-size: 38px;
+    }
+
+    .contact-form {
+        padding: 28px;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 40px;
+    }
+}
+
+/* =========================================
+   15. MOBILE PHONE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 520px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    /* Header */
+
+    .nav-container {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .main-nav ul {
+        gap: 12px 17px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        padding: 9px 13px;
+    }
+
+    /* Hero */
+
+    .hero-section {
+        min-height: 540px;
+    }
+
+    .hero-overlay {
+        background: rgba(15, 35, 50, 0.76);
+    }
+
+    .hero-content {
+        padding-top: 75px;
+        padding-bottom: 85px;
+    }
+
+    .hero-tag {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 260px;
+    }
+
+    .hero-trust strong {
+        font-size: 22px;
+    }
+
+    /* Search */
+
+    .search-section {
+        margin-top: -35px;
+    }
+
+    .property-search {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+    }
+
+    .search-button {
+        grid-column: auto;
+    }
+
+    /* Headings */
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    /* Property cards */
+
+    .property-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .property-image {
+        height: 235px;
+    }
+
+    .filter-sidebar form {
+        grid-template-columns: 1fr;
+    }
+
+    /* Benefits */
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .benefit-card {
+        padding: 27px 20px;
+    }
+
+    /* Statistics */
+
+    .stats-section {
+        padding: 45px 0;
+    }
+
+    .stats-grid {
+        gap: 28px 10px;
+    }
+
+    .stat-item strong {
+        font-size: 28px;
+    }
+
+    .stat-item span {
+        font-size: 10px;
+    }
+
+    /* Agents and testimonials */
+
+    .agents-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .agent-card:last-child,
+    .testimonial-card:last-child {
+        grid-column: auto;
+    }
+
+    .agent-card:last-child {
+        width: 100%;
+    }
+
+    .agent-card > img {
+        height: 300px;
+    }
+
+    /* Contact */
+
+    .contact-info h2 {
+        font-size: 33px;
+    }
+
+    .contact-form {
+        padding: 22px 17px;
+    }
+
+    .contact-form h3 {
+        font-size: 23px;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-bottom p {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   END OF DREAMHOME STYLESHEET
+   ========================================= */
